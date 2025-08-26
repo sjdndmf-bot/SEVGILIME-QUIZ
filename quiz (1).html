@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sevgiliye Özel Oyun</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url("IMG_6804.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    text-align: center;
+    padding: 50px;
+    overflow-x: hidden;
+  }
+
+  h1 { 
+    color: #ff4d94; 
+    text-shadow: 2px 2px 5px white;
+  }
+
+  .question, #puzzle, #heart-game, #reward { 
+    display: none; 
+    margin-top: 30px; 
+    background: rgba(255, 255, 255, 0.85); 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .show {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  input[type="number"], button { 
+    padding: 10px; 
+    font-size: 16px; 
+    margin-top: 10px; 
+  }
+
+  button { 
+    background-color: #ff4d94; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    margin-top: 10px; 
+    transition: background-color 0.3s; 
+  }
+  button:hover { background-color: #ff1a75; }
+
+  #message, #puzzleMessage { 
+    margin-top: 20px; 
+    font-size: 18px; 
+    font-weight: bold; 
+  }
+
+  label { 
+    display: block; 
+    margin: 5px 0; 
+    cursor: pointer; 
+    font-size: 16px; 
+  }
+
+  img { 
+    max-width: 200px; 
+    margin-top: 10px; 
+    border-radius: 10px; 
+  }
+
+  /* Puzzle */
+  #puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 5px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  #puzzle-board img {
+    width: 100px;
+    height: 100px;
+    border-radius: 5px;
+    cursor: grab;
+  }
+
+  /* Kalp oyunu */
+  .heart-option {
+    display: inline-block;
+    margin: 15px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .heart-option img {
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+  }
+  .heart-option:hover { transform: scale(1.1); }
+
+  /* Kalp animasyonu */
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Sevgiliye Özel Oyun 💖</h1>
+
+<!-- 1. Quiz Soruları -->
+<div id="q1" class="question show">
+  <p>1. Seni ne kadar çok seviyorum? ❤️ (55 üzerinden cevapla)</p>
+  <input type="number" id="answer1" min="0" max="55">
+  <br>
+  <button onclick="checkAnswer(1)">Cevabı Gönder</button>
+  <div id="message1"></div>
+</div>
+
+<div id="q2" class="question">
+  <p>2. En çok neyden korkarım? 😱</p>
+  <label><input type="radio" name="q2" value="benim sakatlığım"> Benim sakatlığım</label>
+  <label><input type="radio" name="q2" value="icardi sakatlığı"> Icardi’nin sakatlığı</label>
+  <button onclick="checkAnswer(2)">Cevabı Gönder</button>
+  <div id="message2"></div>
+</div>
+
+<div id="q3" class="question">
+  <p>3. Vücudundaki öpmeyi en sevdiğim yer? 😘</p>
+  <label><input type="radio" name="q3" value="yanak"> Yanakların</label>
+  <label><input type="radio" name="q3" value="eller"> Eller</label>
+  <label><input type="radio" name="q3" value="göz"> Gözünün kenarı</label>
+  <br>
+  <button onclick="checkAnswer(3)">Cevabı Gönder</button>
+  <div id="message3"></div>
+</div>
+
+<!-- 2. Puzzle -->
+<div id="puzzle">
+  <h2>🧩 Puzzle’ı Tamamla Aşkım 🧩</h2>
+  <div id="puzzle-board">
+    <img src="puzzle_0_0.jpg" draggable="true" data-pos="0">
+    <img src="puzzle_0_1.jpg" draggable="true" data-pos="1">
+    <img src="puzzle_0_2.jpg" draggable="true" data-pos="2">
+    <img src="puzzle_1_0.jpg" draggable="true" data-pos="3">
+    <img src="puzzle_1_1.jpg" draggable="true" data-pos="4">
+    <img src="puzzle_1_2.jpg" draggable="true" data-pos="5">
+    <img src="puzzle_2_0.jpg" draggable="true" data-pos="6">
+    <img src="puzzle_2_1.jpg" draggable="true" data-pos="7">
+    <img src="puzzle_2_2.jpg" draggable="true" data-pos="8">
+  </div>
+  <div id="puzzleMessage"></div>
+</div>
+
+<!-- 3. Kalbim Kime Ait Oyunu -->
+<div id="heart-game">
+  <h2>💘 Kalbim Kime Ait? 💘</h2>
+  <p>Doğru kalbi seç aşkım 💖</p>
+  <div class="heart-options">
+    <div class="heart-option" onclick="checkHeart(true)">
+      <img src="IMG-20240110-WA0010.jpg" alt="Doğru Kalp">
+    </div>
+    <div class="heart-option" onclick="checkHeart(false)">
+      <img src="Screenshot_2024-11-10-02-16-19-851_com.twitter.android.jpg" alt="Yanlış">
+    </div>
+    <div class="heart-option" onclick="checkHeart(false)">
+      <img src="Screenshot_2024-11-10-02-12-09-864_com.twitter.android.jpg" alt="Yanlış">
+    </div>
+    <div class="heart-option" onclick="checkHeart(false)">
+      <img src="IMG_20250220_174310.jpg" alt="Yanlış">
+    </div>
+  </div>
+  <div id="heartMessage"></div>
+</div>
+
+<!-- 4. Ödül -->
+<div id="reward">
+  <h2 style="color:#ff4d94;">🎉 Tebrikler Aşkım 🎉</h2>
+  <p style="font-size:20px;">Ödülün: Bu özel video 💕</p>
+  <button onclick="window.open('https://youtube.com/shorts/a5xiB9ah58M?si=IIspwLiC2pvAHoyf', '_blank')">
+    🎬 Videoyu Aç
+  </button>
+</div>
+
+<script>
+const answers = {
+  1: 55,
+  2: "icardi sakatlığı",
+  3: "göz"
+};
+
+const wrongMessages = [
+  "Yanlış oldu aşkım 😘",
+  "Bir daha dene tatlım 💕",
+  "Olmadı, ama yine de çok güzelsin 😍",
+  "Sen yanıtı bilmesen de ben seni seviyorum 💖"
+];
+
+function showHearts() {
+  for (let i = 0; i < 5; i++) {
+    let heart = document.createElement("div");
+    heart.innerText = "💖";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = "30px";
+    heart.style.animation = "floatUp 3s linear forwards";
+    document.body.appendChild(heart);
+    setTimeout(()=> heart.remove(), 3000);
+  }
+}
+
+function checkAnswer(qNumber) {
+  let userAnswer;
+  if(qNumber === 1) userAnswer = parseInt(document.getElementById("answer1").value);
+  else if(qNumber === 2) {
+    const radios = document.getElementsByName("q2");
+    for(let r of radios) { if(r.checked) userAnswer = r.value; }
+  }
+  else if(qNumber === 3) {
+    const radios = document.getElementsByName("q3");
+    for(let r of radios) { if(r.checked) userAnswer = r.value; }
+  }
+
+  let messageEl = document.getElementById("message" + qNumber);
+
+  if(userAnswer === answers[qNumber]) {
+    messageEl.innerText = "Doğru! 🎉";
+    showHearts();
+
+    document.getElementById("q" + qNumber).classList.remove("show");
+    setTimeout(() => {
+      document.getElementById("q" + qNumber).style.display = "none";
+      if(qNumber < 3) {
+        document.getElementById("q" + (qNumber + 1)).classList.add("show");
+      } else {
+        document.getElementById("puzzle").classList.add("show");
+        initPuzzle();
+      }
+    }, 800);
+    
+  } else {
+    let randomMsg = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+    messageEl.innerText = randomMsg;
+  }
+}
+
+// Puzzle Script
+let draggedPiece = null;
+function initPuzzle() {
+  const puzzleBoard = document.getElementById("puzzle-board");
+  const pieces = Array.from(puzzleBoard.children);
+  pieces.sort(() => Math.random() - 0.5).forEach(p => puzzleBoard.appendChild(p));
+
+  document.querySelectorAll("#puzzle-board img").forEach(img => {
+    img.addEventListener("dragstart", e => draggedPiece = e.target);
+    img.addEventListener("dragover", e => e.preventDefault());
+    img.addEventListener("drop", e => {
+      e.preventDefault();
+      if (draggedPiece && e.target !== draggedPiece) {
+        let draggedNext = draggedPiece.nextSibling;
+        let targetNext = e.target.nextSibling;
+        puzzleBoard.insertBefore(draggedPiece, targetNext);
+        puzzleBoard.insertBefore(e.target, draggedNext);
+      }
+      checkPuzzle();
+    });
+  });
+}
+
+function checkPuzzle() {
+  const puzzleBoard = document.getElementById("puzzle-board");
+  let correct = true;
+  Array.from(puzzleBoard.children).forEach((img, i) => {
+    if(parseInt(img.dataset.pos) !== i) correct = false;
+  });
+  if(correct) {
+    document.getElementById("puzzleMessage").innerText = "Bravo! Puzzle’ı tamamladın ❤️";
+    showHearts();
+    setTimeout(() => {
+      document.getElementById("puzzle").classList.remove("show");
+      document.getElementById("heart-game").classList.add("show");
+    }, 1500);
+  }
+}
+
+// Kalbim Kime Ait
+function checkHeart(correct) {
+  const msg = document.getElementById("heartMessage");
+  if(correct) {
+    msg.innerText = "Evet! Kalbim sana ait ❤️";
+    showHearts();
+    setTimeout(() => {
+      document.getElementById("heart-game").classList.remove("show");
+      document.getElementById("reward").classList.add("show");
+    }, 1500);
+  } else {
+    msg.innerText = "Hayır aşkım, bu yanlış 💔";
+  }
+}
+</script>
+</body>
+</html>
